@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-graphite-950 text-gray-100 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background: rgba(212, 160, 23, 0.25);
+    color: #fef9c3;
+  }
+}
+
+/* ─── Component Classes ──────────────────────────────────────────────────────── */
+@layer components {
+  /* Premium glass card */
+  .card {
+    @apply bg-graphite-900/60 border border-white/[0.06] rounded-2xl p-6
+      backdrop-blur-md transition-all duration-500
+      hover:shadow-glass-lg hover:border-white/[0.1]
+      shadow-glass;
+  }
+  .card-gold {
+    @apply card hover:border-gold-500/20 hover:shadow-glow-gold;
+  }
+
+  /* 3D floating card */
+  .card-3d {
+    @apply card;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .card-3d:hover {
+    transform: translateY(-4px) rotateX(2deg) rotateY(-2deg);
+    @apply shadow-cinematic border-white/[0.12];
+  }
+
+  /* ── 8 DISTINCT CARD STYLES (Styles A through H) ────────────────── */
+  /* Style A — Glass 3D Card (AI info, statistics, dashboard summaries) */
+  .card-glass-3d {
+    @apply bg-graphite-900/60 border border-white/[0.08] rounded-2xl p-6
+      backdrop-blur-xl transition-all duration-500
+      hover:border-white/[0.18] hover:shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_30px_rgba(212,160,23,0.1)]
+      relative overflow-hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  .card-glass-3d::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent opacity-60 pointer-events-none;
+  }
+
+  /* Style B — Floating Orbit Card (Feature sections, landing-page highlights) */
+  .card-floating-orbit {
+    @apply bg-white/[0.03] border border-white/[0.08] rounded-3xl p-6
+      backdrop-blur-xl transition-all duration-500
+      hover:bg-white/[0.06] hover:border-gold-500/30 hover:shadow-[0_15px_40px_-10px_rgba(212,175,55,0.25)]
+      relative;
+    transform-style: preserve-3d;
+  }
+
+  /* Style C — Legal Document Card (Judgments, documents, legal references) */
+  .card-legal-doc {
+    @apply bg-[#0e1017] border border-amber-900/20 rounded-2xl p-6
+      shadow-[0_10px_30px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)]
+      transition-all duration-300 hover:border-amber-500/30 hover:-translate-y-1.5
+      relative;
+    background-image: radial-gradient(circle at 100% 0%, rgba(212,160,23,0.03) 0%, transparent 60%);
+  }
+  .card-legal-doc::after {
+    content: '';
+    @apply absolute top-0 right-0 w-8 h-8 pointer-events-none;
+    background: linear-gradient(135deg, transparent 50%, rgba(212,160,23,0.15) 50%);
+    border-bottom-left-radius: 6px;
+  }
+
+  /* Style D — Case File Card (Case management, case search, assigned cases) */
+  .card-case-file {
+    @apply bg-graphite-900/80 border-t-2 border-t-blue-500 border-x border-b border-white/[0.07]
+      rounded-2xl p-6 backdrop-blur-md transition-all duration-300
+      hover:border-t-blue-400 hover:shadow-[0_12px_35px_rgba(10,16,63,0.4)]
+      relative;
+  }
+
+  /* Style E — Holographic AI Card (AI-generated info, knowledge retrieval, AI assistant) */
+  .card-holographic-ai {
+    @apply bg-gradient-to-br from-indigo-950/40 via-graphite-900/70 to-blue-950/30
+      border border-cyan-500/30 rounded-2xl p-6 backdrop-blur-2xl
+      shadow-[0_10px_40px_rgba(6,182,212,0.12),inset_0_0_20px_rgba(6,182,212,0.05)]
+      transition-all duration-500 hover:border-cyan-400/60 hover:shadow-[0_15px_50px_rgba(6,182,212,0.25)]
+      relative overflow-hidden;
+  }
+  .card-holographic-ai::before {
+    content: '';
+    @apply absolute -inset-full opacity-20 pointer-events-none;
+    background: linear-gradient(45deg, transparent 40%, rgba(6,182,212,0.3) 50%, transparent 60%);
+    animation: shimmer 6s infinite linear;
+  }
+
+  /* Style F — Timeline Card (Case history, notifications, procedures) */
+  .card-timeline {
+    @apply bg-white/[0.02] border border-white/[0.06] rounded-xl p-5
+      backdrop-blur-md transition-all duration-300
+      hover:bg-white/[0.05] hover:border-white/[0.12]
+      relative;
+  }
+
+  /* Style G — Metallic / Courtroom Card (Judge dashboard, judicial information) */
+  .card-metallic-courtroom {
+    @apply bg-gradient-to-br from-[#181614] via-[#121217] to-[#151318]
+      border border-amber-600/30 rounded-2xl p-6
+      shadow-[0_15px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(245,158,11,0.2)]
+      transition-all duration-300 hover:border-amber-500/60 hover:shadow-[0_20px_50px_rgba(212,160,23,0.2)]
+      relative;
+  }
+
+  /* Style H — Minimal Professional Card (Forms, settings, profile) */
+  .card-minimal-pro {
+    @apply bg-white/[0.025] border border-white/[0.08] rounded-2xl p-6
+      backdrop-blur-xl transition-all duration-300
+      hover:bg-white/[0.04] hover:border-white/[0.15] hover:shadow-glass;
+  }
+
+  /* Glass surface */
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08]
+      rounded-2xl shadow-glass;
+  }
+  .glass-dark {
+    @apply bg-graphite-950/80 backdrop-blur-xl border border-white/[0.05]
+      rounded-2xl shadow-glass;
+  }
+
+  /* Sidebar */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+      text-gray-400 hover:text-white hover:bg-white/[0.06]
+      transition-all duration-300;
+  }
+  .sidebar-link.active {
+    @apply text-white bg-white/[0.08] shadow-inner-glow
+      border border-white/[0.08];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gradient-to-r from-gold-500 to-gold-600
+      hover:from-gold-400 hover:to-gold-500
+      text-graphite-950 font-semibold
+      px-6 py-2.5 rounded-xl transition-all duration-300
+      shadow-md hover:shadow-glow-gold
+      active:scale-[0.98]
+      relative overflow-hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(100%);
+  }
+
+  .btn-secondary {
+    @apply bg-white/[0.05] hover:bg-white/[0.1] text-gray-300 hover:text-white font-medium
+      px-6 py-2.5 rounded-xl border border-white/[0.08] hover:border-white/[0.15]
+      transition-all duration-300 active:scale-[0.98]
+      backdrop-blur-sm;
+  }
+
+  .btn-glass {
+    @apply bg-white/[0.04] hover:bg-white/[0.08] text-gray-300 hover:text-white font-medium
+      px-4 py-2 rounded-xl border border-white/[0.06]
+      transition-all duration-300 backdrop-blur-md;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply bg-white/[0.04] border border-white/[0.08] text-gray-100
+      rounded-xl px-4 py-2.5 text-sm placeholder-gray-500
+      focus:outline-none focus:border-gold-500/40 focus:ring-1 focus:ring-gold-500/20
+      focus:bg-white/[0.06]
+      transition-all duration-300 backdrop-blur-sm;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+      backdrop-blur-sm;
+  }
+  .badge-gold {
+    @apply badge bg-gold-500/10 text-gold-400 border border-gold-500/20;
+  }
+  .badge-success {
+    @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+  .badge-warning {
+    @apply badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+  .badge-danger {
+    @apply badge bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+  .badge-blue {
+    @apply badge bg-accent-500/10 text-accent-400 border border-accent-500/20;
+  }
+  .badge-cyan {
+    @apply badge bg-electric-500/10 text-electric-400 border border-electric-500/20;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl font-serif font-semibold text-gray-50;
+  }
+
+  /* Cinematic page wrapper */
+  .page-cinematic {
+    @apply relative min-h-screen;
+  }
+  .page-cinematic::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 20%, rgba(59, 130, 246, 0.03), transparent),
+      radial-gradient(ellipse 500px 300px at 80% 80%, rgba(212, 160, 23, 0.02), transparent),
+      radial-gradient(ellipse 300px 200px at 50% 50%, rgba(6, 182, 212, 0.015), transparent);
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500
+      bg-clip-text text-transparent;
+  }
+  .text-gradient-silver {
+    @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-300
+      bg-clip-text text-transparent;
+  }
+  .text-gradient-blue {
+    @apply bg-gradient-to-r from-accent-300 via-accent-400 to-electric-400
+      bg-clip-text text-transparent;
+  }
+
+  /* 3D perspective */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Grain overlay for cinematic feel */
+  .grain::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none opacity-[0.015];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  /* Glow line */
+  .glow-line {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.3), transparent);
+  }
+  .glow-line-blue {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+  }
+  .glow-line-vertical {
+    @apply w-px h-full;
+    background: linear-gradient(180deg, transparent, rgba(212, 160, 23, 0.3), transparent);
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ─── Markdown rendering ─────────────────────────────────────────────────────── */
+.md-root { font-size: 0.875rem; line-height: 1.7; color: #e5e7eb; }
+.md-root .md-h { font-family: 'Playfair Display', Georgia, serif; color: #facc15; font-weight: 600; margin: 0.75rem 0 0.4rem; }
+.md-root .md-h1 { font-size: 1.25rem; }
+.md-root .md-h2 { font-size: 1.1rem; }
+.md-root .md-h3 { font-size: 1rem; color: #fde047; }
+.md-root .md-h4, .md-root .md-h5, .md-root .md-h6 { font-size: 0.9rem; color: #d4a017; }
+.md-root .md-p { margin: 0.4rem 0; }
+.md-root .md-ul, .md-root .md-ol { margin: 0.4rem 0 0.4rem 1.25rem; }
+.md-root .md-ul { list-style: disc; }
+.md-root .md-ol { list-style: decimal; }
+.md-root .md-ul li, .md-root .md-ol li { margin: 0.2rem 0; }
+.md-root .md-link { color: #facc15; text-decoration: underline; }
+.md-root .md-link:hover { color: #fde047; }
+.md-root .md-code { background: rgba(250, 204, 21, 0.08); color: #fde047; padding: 0.1rem 0.35rem; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.8rem; border: 1px solid rgba(250, 204, 21, 0.1); }
+.md-root .md-quote { border-left: 3px solid #d4a017; padding: 0.5rem 0.75rem; margin: 0.6rem 0; background: rgba(212, 160, 23, 0.04); color: #fcd34d; font-style: italic; border-radius: 0 8px 8px 0; }
+.md-root strong { color: #fef08a; font-weight: 600; }
+.md-root em { color: #e0e7ff; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { animation: typing-bounce 1.2s infinite ease-in-out; }
+
+@keyframes blink-cursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.stream-cursor::after { content: '▋'; margin-left: 2px; color: #facc15; animation: blink-cursor 1s step-end infinite; }
+
+/* Particle float */
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* Scan line for courtroom effect */
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(212, 160, 23, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(212, 160, 23, 0.2); }
+}
+
+/* Voice waveform */
+@keyframes waveform {
+  0%, 100% { height: 8px; }
+  25% { height: 20px; }
+  50% { height: 32px; }
+  75% { height: 16px; }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
